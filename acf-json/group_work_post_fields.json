@@ -1,0 +1,46 @@
+{
+  "key": "group_work_post_fields",
+  "title": "CPT - Work",
+  "fields": [
+    {
+      "key": "field_work_client",
+      "label": "Client Name",
+      "name": "work_client",
+      "type": "text"
+    },
+    {
+      "key": "field_work_date",
+      "label": "Project Date",
+      "name": "work_date",
+      "type": "date_picker",
+      "display_format": "d/m/Y",
+      "return_format": "Y-m-d"
+    },
+    {
+      "key": "field_work_summary",
+      "label": "Short Summary",
+      "name": "work_summary",
+      "type": "textarea",
+      "rows": 3
+    },
+    {
+      "key": "field_work_gallery",
+      "label": "Project Gallery",
+      "name": "work_gallery",
+      "type": "gallery",
+      "insert": "append",
+      "library": "all",
+      "return_format": "array"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "work"
+      }
+    ]
+  ],
+  "active": true
+}
