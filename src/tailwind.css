@@ -1,0 +1,1056 @@
+/* Design tokens */
+@theme {
+  --color-brand: #11406D;
+  --color-accent: #E9562C;
+  --color-secondary: #7C96AF;
+  --color-third: #F8FAFB;
+  --color-fourth: #71797E;
+  --color-fifth: #FCB017;
+
+  --color-dark: #151515;
+
+  --light-grey: #f5f5f5;
+  --header-height: 62px;
+  --header-height-mobile: 100px;
+  --wp--custom--header-height: var(--header-height);
+  --wp--custom--header-height-mobile: var(--header-height-mobile);
+  --filter-main: invert(24%) sepia(78%) saturate(1600%) hue-rotate(170deg) brightness(90%) contrast(95%);
+
+  --font-heading: "Fira Sans", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+}
+
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@import "glightbox/dist/css/glightbox.css";
+
+/* Lenis helpers */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+.gslide-inline {
+  @apply !bg-transparent;
+}
+
+/* Make GLightbox modals full-height */
+.glightbox-container,
+.goverlay,
+.glightbox-clean .ginner-container,
+.gslide-media,
+.ginlined-content {
+  height: 100% !important;
+  min-height: 100vh !important;
+}
+
+.gslide-media,
+.ginlined-content {
+  width: 100%;
+  max-width: 100% !important;
+}
+
+/* Center the modal vertically */
+.glightbox-clean .ginner-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Optional: adjust the inner modal box */
+.glightbox-clean .ginner-content>div {
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+}
+
+/* Remove default spacing from inline mode */
+.glightbox-inline {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+nav.breadcrumbs {
+  @apply mb-10;
+
+  a {
+    @apply !no-underline me-4 relative pe-[12px] before:mt-[-5px] before:rotate-[-90deg] before:w-[10px] before:h-[10px] before:content-[''] before:absolute before:top-[50%] before:right-[-7px] before:bg-[image:url('@/assets/images/chevron-down-white.svg')] before:bg-size-[10px_10px] hover:underline;
+  }
+
+  span {
+    @apply text-secondary;
+  }
+}
+
+
+:root {
+  --g-yellow: #EFA110;
+  --g-orange: #DF761C;
+  --g-red: #BB2534;
+  --g-mag: #892744;
+  --g-purple: #52305A;
+  font-family: var(--font-body);
+}
+
+/* Hero/background gradient with subtle drift */
+.bg-gradient-hero {
+  /* your gradient exactly as-is */
+  /* background: linear-gradient(90deg, rgba(239, 161, 16, 1) 20%, rgba(187, 37, 52, 1) 50%, rgba(82, 48, 90, 1) 100%); */
+  background: linear-gradient(-45deg, var(--g-yellow), var(--g-orange), var(--g-red), var(--g-mag), var(--g-purple));
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  &.w-border {
+    @apply relative pb-5 mb-5;
+
+    &:before {
+      @apply content-[''] absolute bottom-0 left-0 bg-accent w-[117px] h-[5px];
+    }
+
+    &.center {
+      &:before {
+        @apply content-[''] absolute bottom-0 ml-[-58.5px] left-[50%] bg-accent w-[117px] h-[5px];
+      }
+    }
+  }
+
+  &.l-border {
+    @apply relative ps-10 lg:ps-0;
+
+    &:before {
+      @apply content-[''] absolute left-3 lg:left-[-30px] start-0 top-1/2 -translate-y-1/2 bg-accent h-[80%] w-[5px];
+    }
+  }
+}
+
+h1,
+.h1style {
+  @apply text-[40px] leading-snug xl:text-[80px] xl:leading-[96px] font-heading font-bold;
+}
+
+h2,
+.h2style {
+  @apply text-[30px] xl:text-[40px] leading-snug xl:leading-[48px] font-heading font-bold;
+}
+
+h3,
+.h3style {
+  @apply text-[32px] leading-snug font-heading font-bold;
+}
+
+h4,
+.h4style {
+  @apply text-[22px] leading-snug font-heading font-bold;
+}
+
+h5,
+.h5style {
+  @apply text-[18px] leading-snug font-body font-bold;
+}
+
+h6,
+.h6style {
+  @apply text-[16px] leading-snug font-body font-bold;
+}
+
+p {
+  @apply text-[16px] xl:text-[20px] leading-snug xl:leading-[29px] font-body mb-4;
+
+  &.small {
+    @apply text-[16px];
+  }
+}
+
+ul:not(.social-links) {
+  li:not(.menu-item) {
+    @apply list-disc text-[16px] font-body mb-4 ml-5;
+  }
+}
+
+.background {
+  @apply bg-cover bg-center;
+}
+
+/* Reusable components (buttons) */
+@layer components {
+
+  a {
+    @apply transition-all duration-[400ms] ease-in-out;
+  }
+
+  main#main {
+    min-height: calc(100vh - 320px) !important;
+  }
+
+  .mobile-menu {
+    display: none;
+    z-index: -999;
+  }
+
+  @media (max-width:1199px) {
+
+    .mobile-menu {
+      /* Tailwind-powered utilities via @apply */
+      @apply p-3 block absolute left-0 w-full bg-[var(--light-grey)] py-[30px] invisible opacity-0 pointer-events-none translate-y-5 transition-all duration-[400ms] ease-in-out;
+      top: var(--header-height-mobile);
+      height: calc(100vh - var(--header-height-mobile));
+      overflow-y: auto;
+      /* replaces & { overflow-y: scroll } */
+    }
+
+    .mobile-menu.open-menu {
+      @apply visible opacity-100 pointer-events-auto translate-y-0 z-[999];
+    }
+
+    .mobile-menu ul {
+      @apply p-0;
+    }
+
+    .mobile-menu ul li {
+      @apply list-none pb-[15px];
+    }
+
+    .mobile-menu ul li a {
+      @apply no-underline text-[19px];
+    }
+
+    /* Primary level */
+    .mobile-menu ul.primary-menu-mob>li {
+      @apply relative py-[5px];
+    }
+
+    .mobile-menu ul.primary-menu-mob>li a {
+      @apply inline-block relative;
+      text-decoration: none !important;
+    }
+
+    /* Chevron for items that have a submenu */
+    .mobile-menu ul.primary-menu-mob>li:has(.sub-menu)::before {
+      content: '';
+      background-image: url('./assets/images/chevron-down-solid.svg');
+      /* path relative to this CSS */
+      background-repeat: no-repeat;
+      background-size: 12px 7px;
+      width: 12px;
+      height: 7px;
+      position: absolute;
+      right: 20px;
+      top: 10px;
+      transition: transform .4s ease;
+    }
+
+    .mobile-menu ul.primary-menu-mob>li.open::before {
+      transform: rotate(180deg);
+    }
+
+    /* Submenus: smooth open/close with max-height */
+    .mobile-menu ul.sub-menu {
+
+      display: block;
+      /* keep in flow for animation */
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease;
+
+      li {
+        @apply py-2;
+      }
+    }
+
+    .mobile-menu .menu-item-has-children.open>.sub-menu {
+      max-height: 1000px;
+      /* large enough for content */
+    }
+
+    /* Social icons */
+    .mobile-menu .social-icons img {
+      filter: var(--filter-main);
+      @apply mr-[25px] w-[25px] h-[25px] object-contain;
+    }
+  }
+
+  /* container */
+  #mobile-menu-icon {
+    @apply w-[55px] h-[18px] relative rotate-0 transition-transform duration-500 ease-in-out cursor-pointer;
+  }
+
+  /* bars */
+  #mobile-menu-icon>span {
+    @apply block absolute h-[2px] w-full bg-[var(--color-accent)] rounded-none opacity-100 left-0 rotate-0 transition-all duration-200 ease-in-out origin-left;
+  }
+
+  /* positions (same as your Sass variables: 0px, 9px, 18px) */
+  #mobile-menu-icon>span:nth-child(1) {
+    top: 0px;
+  }
+
+  #mobile-menu-icon>span:nth-child(2) {
+    top: 9px;
+  }
+
+  #mobile-menu-icon>span:nth-child(3) {
+    top: 18px;
+  }
+
+  /* OPEN STATE (support .open or aria-expanded="true") */
+  #mobile-menu-icon.open>span:nth-child(1),
+  #mobile-menu-icon[aria-expanded="true"]>span:nth-child(1) {
+    @apply rotate-45 left-0;
+    top: -6px;
+  }
+
+  #mobile-menu-icon.open>span:nth-child(2),
+  #mobile-menu-icon[aria-expanded="true"]>span:nth-child(2) {
+    width: 0;
+    opacity: 0;
+  }
+
+  #mobile-menu-icon.open>span:nth-child(3),
+  #mobile-menu-icon[aria-expanded="true"]>span:nth-child(3) {
+    @apply -rotate-45 left-0;
+    top: 32px;
+    /* 18px + 9px */
+  }
+
+  .social-links {
+    @apply mx-3;
+
+    li {
+      a {
+        @apply px-1 block ease-linear duration-100;
+
+        &:hover {
+          @apply opacity-70;
+        }
+      }
+    }
+
+    @apply flex items-center;
+  }
+
+  .container {
+    @apply mx-auto px-4 lg:px-0;
+  }
+
+  header {
+    @apply bg-white border-b-1 border-white sticky top-0 drop-shadow-md z-99;
+
+    .header-button {
+      span {
+        @apply text-accent underline;
+      }
+    }
+
+    .container.container-inner {
+      @apply flex justify-between;
+    }
+
+    .logo {
+      @apply block py-3;
+
+      img {
+        @apply h-[44px] lg:h-[93px];
+      }
+    }
+
+    ul#menu-main-menu {
+      >li:nth-last-of-type(1) {
+        a {
+          @apply block rounded-xl border-2 border-accent py-4 px-7 leading-[100%] before:hidden hover:bg-accent;
+        }
+
+        .sub-menu {
+          @apply hidden;
+        }
+      }
+    }
+
+    nav ul.primary-menu {
+      li {
+        @apply inline-block px-4 relative leading-[var(--header-height)];
+
+        &.menu-item-has-children {
+          @apply relative pe-7;
+
+          &:before {
+            @apply content-[''] w-[12px] h-[12px] absolute top-1/2 right-[3px] mt-[-6px] bg-center bg-no-repeat bg-size-[12px] ease-in-out duration-200;
+            background-image: url('@/assets/images/chevron-down-solid.svg');
+          }
+
+          &:hover:before {
+            @apply rotate-180;
+          }
+        }
+
+        a {
+          @apply text-[20px] font-bold text-brand relative py-1 font-body !no-underline hover:text-accent;
+        }
+
+        ul.sub-menu {
+          /* position & box */
+          @apply absolute left-0 block w-[300px] !max-h-none bg-white;
+          top: calc(var(--header-height) + 2px);
+          box-shadow: 1px 1px 10px 0 rgba(0, 0, 0, .03);
+
+          @apply opacity-0 -z-[1] pointer-events-none invisible;
+          transition: opacity .5s ease, visibility .5s ease, z-index .5s ease;
+
+          li {
+            @apply block leading-[1.5] px-0;
+
+            a {
+              @apply block no-underline text-brand hover:text-white hover:bg-accent py-3 px-4;
+            }
+          }
+        }
+
+        &:hover>ul.sub-menu {
+          @apply opacity-100 visible pointer-events-auto;
+          z-index: 66 !important;
+        }
+      }
+    }
+
+    .contact-btn {
+      @apply text-white bg-brand uppercase text-[18px] text-black no-underline font-bold py-3 px-7 rounded-bl-xl ease-in-out duration-200;
+      text-decoration: none !important;
+
+      &:hover {
+        @apply bg-accent text-brand;
+      }
+    }
+
+    .phone-btn {
+      @apply bg-accent uppercase text-[18px] text-brand no-underline font-bold py-3 px-7 rounded-br-xl ease-in-out duration-200;
+      text-decoration: none !important;
+
+      &:hover {
+        @apply bg-brand text-white;
+      }
+    }
+  }
+
+  footer {
+    .footer-logos-left {
+      img {
+        @apply max-h-[94px] object-contain w-auto max-w-[250px];
+      }
+    }
+
+    .footer-button {
+      span {
+        @apply underline;
+      }
+    }
+
+    .social-links {
+      @apply ms-0 mt-2;
+
+      img {
+        filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(93deg) brightness(103%) contrast(103%);
+      }
+    }
+
+    nav:not(.footer-bottom) {
+
+      li {
+        list-style: none;
+
+        a {
+          @apply text-[18px] text-white relative py-1 mb-1 inline-block font-medium;
+          text-decoration: none !important;
+
+          &:hover:before {
+            @apply w-full;
+          }
+
+          &:before {
+            @apply content-[''] w-0 h-[1px] bg-white absolute bottom-0 left-0 ease-in-out duration-200;
+          }
+        }
+      }
+    }
+
+    .footer-text {
+
+      h2,
+      h3,
+      h4,
+      h5 {
+        @apply mb-5;
+      }
+
+      ul {
+        li {
+          @apply !text-[24px] !list-none relative ms-0 ps-[15px] before:content-[''] before:bg-accent before:w-[10px] before:h-[10px] before:left-[-15px] before:top-1/2 before:mt-[-5px] before:absolute;
+        }
+      }
+    }
+
+    .footer-credits {
+      @apply mb-5;
+
+      p {
+        @apply text-[16px] text-white px-4;
+        margin-bottom: 0 !important;
+      }
+
+      a {
+        @apply hover:text-white !no-underline;
+      }
+
+      nav li {
+        @apply list-none inline-block px-4 font-normal;
+
+        a {
+          @apply text-[16px] text-white font-normal font-body hover:text-fourth !no-underline;
+        }
+      }
+    }
+  }
+
+  .footer-bottom-container {
+    @apply py-3;
+
+    p {
+      @apply text-white text-[18px];
+    }
+  }
+
+  .footer-credits {
+    p {
+      font-size: 16px !important;
+    }
+  }
+
+  .footer-logos-bottom {
+    @apply lg:border-t-1 border-fourth;
+
+    .img-container {
+      @apply border-t-1 lg:border-t-0 lg:border-l-1 border-fourth;
+
+      &:nth-last-of-type(1) {
+        @apply lg:border-r-1 border-fourth;
+      }
+
+    }
+
+    img {
+      @apply px-4 xl:px-0 object-contain h-[34px] xl:h-[54px] w-[100%] max-w-[192px];
+    }
+  }
+
+  .menu-link {
+    @apply uppercase text-[18px] text-white no-underline font-semibold;
+    font-family: var(--font-heading);
+    text-decoration: none !important;
+  }
+
+  /* Mobile / tablet (≤1199px) */
+  @media (max-width:1199px) {
+    @layer components {
+      .drop-item {
+        @apply border-b;
+        border-color: var(--color-white);
+        /* border-b-[color-brand] */
+      }
+
+      .drop-item:hover {
+        cursor: pointer;
+      }
+
+      .drop-item.active h5::before {
+        @apply rotate-180;
+        /* flip chevron when active */
+        transform-origin: 50% 50%;
+      }
+
+      .drop-item h5 {
+        @apply relative;
+        margin: 10px 0 !important;
+        /* keep exact 10px spacing */
+      }
+
+      .drop-item h5::before {
+        content: '';
+        /* update path relative to this CSS file: */
+        background-image: url('./assets/images/chevron-down-solid.svg');
+        background-repeat: no-repeat;
+        background-size: 16px 9px;
+        width: 16px;
+        height: 9px;
+
+        @apply absolute right-0 top-1/2 -translate-y-1/2 transition-transform duration-200 ease-in-out;
+        /* if you want pixel-perfect midline like original:
+         margin-top: -4.5px; (not needed with translate-y-1/2) */
+      }
+
+      .drop-item .hidden-content {
+        display: none;
+      }
+    }
+  }
+
+  /* Desktop (≥1200px) */
+  @media (min-width:1200px) {
+    @layer components {
+      .drop-item .hidden-content {
+        display: block !important;
+      }
+    }
+  }
+
+  /* Base button */
+  @layer components {
+
+    /* Base button: outline mapping by default */
+    .btn,
+    .wpcf7 input[type=submit] {
+      --btn-c: currentColor;
+      --btn-bg: transparent;
+      --btn-text: var(--btn-c);
+      --btn-brd: var(--btn-c);
+
+      --btn-bg-hover: var(--btn-c);
+      --btn-text-hover: var(--color-white);
+      --btn-brd-hover: var(--btn-c);
+
+      @apply relative inline-flex items-center justify-center select-none border-2 rounded-md px-8 py-3 text-[15px] lg:text-[21px] font-bold no-underline transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2;
+
+      &.large {
+        @apply text-[15px] lg:text-[31px];
+      }
+
+      &::before {
+        content: '';
+        background-repeat: no-repeat;
+        background-size: 42px 12px;
+        width: 42px;
+        height: 12px;
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        margin-top: -6px;
+        transition: transform .4s ease;
+      }
+
+      color: var(--btn-text);
+      background-color: var(--btn-bg);
+      border-color: var(--btn-brd);
+      font-family: var(--font-heading);
+
+      text-decoration: none !important;
+
+      &:hover {
+        color: var(--btn-text-hover);
+        background-color: var(--btn-bg-hover);
+        border-color: var(--btn-brd-hover);
+      }
+
+      &.phone-icon {
+        position: relative;
+        padding-left: 50px;
+
+        &::before {
+          content: '';
+          background-image: url('./assets/images/phone-icon-white.svg');
+          background-repeat: no-repeat;
+          background-size: 22px 22px;
+          width: 22px;
+          height: 22px;
+          position: absolute;
+          left: 20px;
+          top: 50%;
+          margin-top: -11px;
+          transition: transform .4s ease;
+        }
+      }
+    }
+
+    /* Explicit "outline" utility (keeps base mapping; included for clarity) */
+    .btn-outline {
+      /* No changes to --btn-c — just use whatever variant set it to */
+      --btn-bg: transparent;
+      --btn-text: var(--btn-c);
+      --btn-brd: var(--btn-c);
+      --btn-bg-hover: var(--btn-c);
+      --btn-text-hover: var(--color-white);
+      --btn-brd-hover: var(--btn-c);
+    }
+
+    /* -------------------------
+       ACCENT
+       ------------------------- */
+
+    /* Solid by default */
+    .btn-accent {
+      --btn-c: var(--color-accent);
+
+      /* SOLID mapping */
+      --btn-bg: var(--color-accent);
+      --btn-text: var(--color-white);
+      --btn-brd: var(--color-accent);
+
+      /* Hover invert (optional; tweak to taste) */
+      --btn-bg-hover: var(--color-white);
+      --btn-text-hover: var(--color-accent);
+      --btn-brd-hover: var(--color-accent);
+
+      @apply focus:ring-accent;
+    }
+
+    /* Add .btn-outline to flip to outline accent */
+    .btn-accent.btn-outline {
+      --btn-bg: transparent;
+      --btn-text: var(--color-accent);
+      --btn-brd: var(--color-white);
+
+      --btn-bg-hover: var(--color-accent);
+      --btn-text-hover: var(--color-white);
+      --btn-brd-hover: var(--color-accent);
+    }
+
+    /* -------------------------
+       BRAND
+       ------------------------- */
+
+    /* Solid by default */
+    .btn-brand {
+      --btn-c: var(--color-brand);
+
+      /* SOLID mapping */
+      --btn-bg: var(--color-brand);
+      --btn-text: var(--color-white);
+      --btn-brd: var(--color-brand);
+
+      /* Hover invert */
+      --btn-bg-hover: var(--color-white);
+      --btn-text-hover: var(--color-brand);
+      --btn-brd-hover: var(--color-brand);
+
+      @apply focus:ring-brand;
+    }
+
+    /* Add .btn-outline to flip to outline brand */
+    .btn-brand.btn-outline {
+      --btn-bg: transparent;
+      --btn-text: var(--color-brand);
+      --btn-brd: var(--color-brand);
+
+      --btn-bg-hover: var(--color-brand);
+      --btn-text-hover: var(--color-white);
+      --btn-brd-hover: var(--color-brand);
+
+      @apply focus:ring-brand;
+    }
+
+    /* -------------------------
+       BRAND
+       ------------------------- */
+
+    /* Solid by default */
+    .btn-black {
+      --btn-c: var(--color-black);
+
+      /* SOLID mapping */
+      --btn-bg: var(--color-black);
+      --btn-text: var(--color-white);
+      --btn-brd: var(--color-white);
+
+      /* Hover invert */
+      --btn-bg-hover: var(--color-white);
+      --btn-text-hover: var(--color-black);
+      --btn-brd-hover: var(--color-black);
+
+      @apply focus:ring-black;
+    }
+
+    /* Add .btn-outline to flip to outline black */
+    .btn-black.btn-outline {
+      --btn-bg: transparent;
+      --btn-text: var(--color-black);
+      --btn-brd: var(--color-black);
+
+      --btn-bg-hover: var(--color-black);
+      --btn-text-hover: var(--color-white);
+      --btn-brd-hover: var(--color-black);
+
+      @apply focus:ring-black;
+    }
+
+    /* -------------------------
+       WHITE
+       ------------------------- */
+
+    /* Solid by default */
+    .btn-white {
+      --btn-c: var(--color-white);
+
+      /* SOLID mapping */
+      --btn-bg: var(--color-white);
+      --btn-text: var(--color-white);
+      --btn-brd: var(--color-white);
+
+      /* Hover invert */
+      --btn-bg-hover: var(--color-white);
+      --btn-text-hover: var(--color-white);
+      --btn-brd-hover: var(--color-white);
+
+      @apply focus:ring-white;
+    }
+
+    /* Add .btn-outline to flip to outline white */
+    .btn-white.btn-outline {
+      --btn-bg: transparent;
+      --btn-text: var(--color-white);
+      --btn-brd: var(--color-white);
+
+      --btn-bg-hover: var(--color-white);
+      --btn-text-hover: var(--color-black);
+      --btn-brd-hover: var(--color-white);
+    }
+
+    /* -------------------------
+       Yellow
+       ------------------------- */
+
+    .btn-yellow {
+      --btn-c: var(--color-fifth);
+
+      /* SOLID mapping */
+      --btn-bg: var(--color-fifth);
+      --btn-text: var(--color-fifth);
+      --btn-brd: var(--color-fifth);
+
+      /* Hover invert */
+      --btn-bg-hover: var(--color-fifth);
+      --btn-text-hover: var(--color-fifth);
+      --btn-brd-hover: var(--color-fifth);
+
+      @apply focus:ring-fifth;
+    }
+
+    .btn-yellow.btn-outline,
+    .wpcf7 input[type=submit] {
+      --btn-bg: var(--color-black);
+      --btn-text: var(--color-white);
+      --btn-brd: var(--color-fifth);
+
+      --btn-bg-hover: var(--color-fifth);
+      --btn-text-hover: var(--color-black);
+      --btn-brd-hover: var(--color-fifth);
+    }
+  }
+
+
+  /* arrow that inherits text color */
+  .btn .icon-right {
+    @apply relative pl-8;
+  }
+
+  .wpcf7 {
+
+    label,
+    input,
+    textarea,
+    select {
+      width: 100%;
+    }
+
+    input:not([type="submit"]),
+    textarea {
+      @apply rounded-4xl py-3 px-5 mb-5 border-1 border-white text-white bg-transparent mt-3;
+    }
+
+    textarea {
+      @apply rounded-3xl;
+    }
+
+    input[type=submit] {
+      @apply inline-block w-auto;
+    }
+
+    .wpcf7-spinner {
+      @apply !absolute;
+    }
+
+    .submit-btn {
+      @apply inline-block w-auto relative;
+
+      p {
+        @apply !m-0;
+      }
+
+      &::before {
+        content: '';
+        background-repeat: no-repeat;
+        background-size: 42px 12px;
+        width: 42px;
+        height: 12px;
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        margin-top: -6px;
+        transition: transform .4s ease;
+      }
+    }
+  }
+
+  /* resources/css/app.css (or wherever) */
+  .swiper-pagination-bullet {
+    @apply w-2.5 h-2.5 bg-gray-300 opacity-100;
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: var(--color-brand);
+  }
+
+  /* --- Swiper Fixes for Fade Effect --- */
+  /* .swiper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swiper-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease;
+  }
+
+  .swiper-slide-active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 2;
+  }
+
+  .swiper-slide-prev,
+  .swiper-slide-next {
+    z-index: 1;
+  } */
+
+
+  picture img {
+    width: 100%;
+  }
+
+  .picture-object-contain {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* or an aspect-ratio */
+  .picture-object-contain>img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .nav-links {
+
+    a,
+    span {
+      @apply !no-underline mx-2;
+    }
+  }
+
+  .custom-block[block-type="image-columns"] {
+    @apply xl:bg-[image:url('@/assets/images/cloud.png')] bg-[position:0_101%] bg-size-[auto_192px] bg-no-repeat;
+  }
+}
+
+/* Utilities: padding aliases (for ACF Small/Medium/Large) */
+@layer utilities {
+  .shadow-bottom {
+    box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.12);
+  }
+
+  .shadow-bottom-soft {
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 8px 18px -8px rgb(0 0 0 / 0.14);
+  }
+
+  .pad-y-sm {
+    @apply py-10;
+  }
+
+  .pad-y-md {
+    @apply py-15;
+  }
+
+  .pad-y-lg {
+    @apply py-20;
+  }
+
+  .pad-top-sm {
+    @apply pt-10;
+  }
+
+  .pad-top-md {
+    @apply pt-15;
+  }
+
+  .pad-top-lg {
+    @apply pt-20;
+  }
+
+  .pad-bottom-sm {
+    @apply pb-10;
+  }
+
+  .pad-bottom-md {
+    @apply pb-15;
+  }
+
+  .pad-bottom-lg {
+    @apply pb-20;
+  }
+}
+
+/* If a button sits inside .prose, you can also add class="not-prose" to the link. */

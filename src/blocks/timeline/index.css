@@ -1,0 +1,39 @@
+/* Tailwind v4 example – your utilities/components here */
+@import "tailwindcss";
+
+.timeline-years {
+  @apply flex justify-around items-center overflow-x-hidden pt-20 border-0;
+
+  button {
+    @apply relative bg-white text-[var(--color-brand)] px-2 py-1 inline-block border-0 rounded-none w-auto h-full hover:cursor-pointer font-bold mb-[45px];
+
+    &.swiper-pagination-bullet-active {
+      background-color: var(--color-accent);
+    }
+
+    &:before {
+      background-image: url('@/assets/images/grey-dot.svg');
+      @apply content-[''] bg-size-[34px] w-[34px] h-[34px] absolute bottom-[-45px] left-1/2 ml-[-17px];
+    }
+  }
+}
+
+.timeline-swiper {
+  img {
+    @apply w-full rounded-lg aspect-[5/3] object-cover;
+  }
+}
+
+@layer utilities {
+  .swiper {
+    overflow: hidden;
+  }
+
+  .swiper-wrapper {
+    display: flex;
+  }
+
+  .swiper-slide {
+    flex: 0 0 100%;
+  }
+}

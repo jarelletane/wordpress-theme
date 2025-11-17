@@ -1,0 +1,4 @@
+@import "glightbox/dist/css/glightbox.css";
+@import "tailwindcss";
+
+@layer components {}

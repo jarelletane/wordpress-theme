@@ -1,0 +1,7 @@
+@reference "tailwindcss";
+
+.items-with-images {
+  a {
+    text-decoration: none !important;
+  }
+}

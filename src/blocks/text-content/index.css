@@ -1,0 +1,44 @@
+/* Tailwind v4 example – your utilities/components here */
+@import "tailwindcss";
+
+@layer components {
+  .text-content {
+    @apply grid grid-cols-1 xl:grid-cols-12 gap-8;
+  }
+
+  .text-content__media {
+    @apply xl:col-span-7;
+  }
+
+  .text-content__copy {
+    @apply xl:col-span-5;
+  }
+
+  .play-btn {
+    background-image: url('@/assets/images/play-btn.svg');
+    @apply w-[109px] h-[109px] block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform transition-all ease-in-out;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+
+  .full-image img {
+    @apply aspect-video w-full;
+  }
+
+  .address-container {
+    a {
+      @apply !no-underline;
+    }
+
+    h5 {
+      @apply mb-4;
+    }
+
+    .subtitle {
+      @apply block;
+
+    }
+  }
+}

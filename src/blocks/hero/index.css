@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+.if-hero * {
+    @apply text-left;
+}

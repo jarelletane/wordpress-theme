@@ -1,0 +1,19 @@
+@reference "tailwindcss";
+
+.git-container {
+
+  a,
+  p {
+    @apply text-[16px] !no-underline;
+  }
+
+  .contact-details {
+    >div {
+      @apply flex flex-col items-center justify-center py-5;
+
+      &:not(:nth-last-of-type(1)) {
+        @apply border-[var(--color-accent)] border-b-2 lg:border-b-0 lg:border-r-2;
+      }
+    }
+  }
+}

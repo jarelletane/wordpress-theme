@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+
+.cta-container {
+
+  .h2style,
+  p {
+    @apply text-white;
+  }
+}

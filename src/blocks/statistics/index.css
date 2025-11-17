@@ -1,0 +1,12 @@
+@reference "tailwindcss";
+
+.stat {
+  @apply border-1 border-[var(--color-accent)] rounded-md py-2 px-3 text-center text-white;
+}
+
+.stat-container {
+  p {
+    font-family: var(--font-heading);
+    margin-bottom: 0 !important;
+  }
+}

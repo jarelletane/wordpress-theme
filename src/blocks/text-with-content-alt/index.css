@@ -1,0 +1,21 @@
+/* Tailwind v4 example – your utilities/components here */
+@import "tailwindcss";
+
+@layer components {
+  .text-with-content-alt {
+    @apply overflow-x-hidden;
+
+    .column-1 {
+      @apply relative;
+
+      &:after {
+        background-image: url('@/assets/images/grey-texture.jpg');
+        @apply content-[''] bg-[var(--color-secondary)] absolute right-[-300%] top-0 w-[300%] h-full bg-no-repeat bg-center bg-cover;
+      }
+
+      &:before {
+        @apply content-[''] bg-[var(--color-brand)] absolute right-0 top-0 w-[300%] h-full;
+      }
+    }
+  }
+}

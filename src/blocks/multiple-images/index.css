@@ -1,0 +1,10 @@
+/* Tailwind v4 example – your utilities/components here */
+@import "tailwindcss";
+
+@layer components {
+  .multi-image {
+    img {
+      @apply object-cover w-full aspect-square;
+    }
+  }
+}

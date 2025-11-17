@@ -1,0 +1,39 @@
+@reference "tailwindcss";
+
+/* Video layer (sits behind content) */
+.ytbg {
+  @apply absolute inset-0 z-0 opacity-0 transition-opacity duration-700;
+  line-height: 0;
+}
+
+/* Fade in when playing */
+.ytbg.is-ready {
+  @apply opacity-100;
+}
+
+/* The iframe/video itself */
+.ytbg iframe,
+.ytbg__media {
+  @apply block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full pointer-events-none object-cover transform;
+  /* tiny zoom to crop out any black edges / rounding gaps */
+  --tw-scale-x: var(--yt-zoom, 1.04);
+  --tw-scale-y: var(--yt-zoom, 1.04);
+  transform: scale(1.2);
+}
+
+/* Choose the larger dimension to fully cover */
+@media (min-aspect-ratio: 16/9) {
+
+  .ytbg iframe,
+  .ytbg__media {
+    @apply w-[177.78vh] h-screen;
+  }
+}
+
+@media (max-aspect-ratio: 16/9) {
+
+  .ytbg iframe,
+  .ytbg__media {
+    @apply w-screen h-[56.25vw];
+  }
+}

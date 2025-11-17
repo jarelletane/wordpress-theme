@@ -1,0 +1,13 @@
+@reference "tailwindcss";
+
+.items-with-images {
+  .bg-white {
+    @apply rounded-md;
+  }
+
+  .image {
+    img {
+      @apply object-cover rounded-tl-md rounded-tr-md aspect-auto w-full;
+    }
+  }
+}

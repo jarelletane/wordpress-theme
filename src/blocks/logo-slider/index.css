@@ -1,0 +1,40 @@
+/* Tailwind v4 example – your utilities/components here */
+@import "tailwindcss";
+
+@layer components {
+
+  /* Basic Swiper layout rules */
+  .swiper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .swiper-wrapper {
+    display: flex;
+    transition-property: transform;
+  }
+
+  .swiper-slide {
+    flex-shrink: 0;
+    width: auto;
+    /* Swiper will control this */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .logos-swiper {
+    width: 100%;
+    overflow: hidden;
+
+    img {
+      @apply max-h-[44px] w-full object-contain;
+    }
+  }
+
+  .logos-swiper .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
